@@ -78,6 +78,7 @@ func (r *ServiceDeploymentResource) schema() schema.Schema {
 				MarkdownDescription: "Key-value configuration used to parameterize this service (stored securely by default).",
 				Optional:            true,
 				Computed:            true,
+				Sensitive:           true,
 				ElementType:         types.StringType,
 				PlanModifiers:       []planmodifier.Map{mapplanmodifier.UseStateForUnknown()},
 				Default:             mapdefault.StaticValue(types.MapNull(types.StringType)),
