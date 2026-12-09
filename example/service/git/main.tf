@@ -1,64 +1,36 @@
 terraform {
   required_providers {
     plural = {
-      source = "pluralsh/plural"
-      version = "0.0.1"
+      source  = "pluralsh/plural"
+      version = "0.2.41"
     }
   }
 }
-
 
 provider "plural" {
   use_cli = true
 }
 
-data "plural_cluster" "byok_workload_cluster" {
-  handle = "cd-demo"
-}
-
-data "plural_git_repository" "cd-test" {
-  url = "https://github.com/pluralsh/plrl-cd-test.git"
+data "plural_cluster" "mgmt_cluster" {
+  handle = "mgmt"
 }
 
 resource "plural_service_deployment" "cd-test" {
-  # Required
   name      = "tf-cd-test"
   namespace = "tf-cd-test"
 
   cluster = {
-    handle = data.plural_cluster.byok_workload_cluster.handle
+    handle = data.plural_cluster.mgmt_cluster.handle
   }
 
-  repository = {
-    id     = data.plural_git_repository.cd-test.id
-    ref    = "main"
-    folder = "kubernetes"
+  helm = {
+    url     = "https://stefanprodan.github.io/podinfo"
+    chart   = "podinfo"
+    version = "6.17.0"
   }
 
-  # Optional
-  version = "0.0.2"
-  docs_path = "doc"
-  protect   = false
-  templated = true
-
+  # Terraform redacts this map in the plan.
   configuration = {
-   "host" = "tf-cd-test.gcp.plural.sh"
-    "tag" = "sha-4d01e86"
+    example_key = "redaction-check"
   }
-
-  sync_config = {
-    namespace_metadata = {
-      annotations = {
-        "testannotationkey" : "testannotationvalue"
-      }
-      labels = {
-        "testlabelkey" : "testlabelvalue"
-      }
-    }
-  }
-
-  depends_on = [
-    data.plural_cluster.byok_workload_cluster,
-    data.plural_git_repository.cd-test
-  ]
 }
