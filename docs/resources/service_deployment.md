@@ -24,7 +24,7 @@ Service deployment represents a Kubernetes service deployed and managed by Plura
 ### Optional
 
 - `bindings` (Attributes) Read and write policies of this ServiceDeployment. (see [below for nested schema](#nestedatt--bindings))
-- `configuration` (Map of String) Key-value configuration used to parameterize this service (stored securely by default).
+- `configuration` (Map of String, Sensitive) Key-value configuration used to parameterize this service (stored securely by default).
 - `docs_path` (String) Path to the documentation in the target git repository.
 - `helm` (Attributes) Settings defining how Helm charts should be applied. (see [below for nested schema](#nestedatt--helm))
 - `kustomize` (Attributes) Kustomize related service metadata. (see [below for nested schema](#nestedatt--kustomize))
