@@ -19,6 +19,7 @@ description: |-
 - `access_token` (String, Sensitive) Plural Console access token. Can be sourced from `PLURAL_ACCESS_TOKEN`.
 - `console_url` (String) Plural Console URL, i.e. `https://console.demo.onplural.sh`. Can be sourced from `PLURAL_CONSOLE_URL`.
 - `kubeconfig` (Attributes) Kubeconfig for cluster access. In order to source its fields from environment variables it has to be defined, at least as an empty object. (see [below for nested schema](#nestedatt--kubeconfig))
+- `oidc` (Attributes) Exchange an external OIDC token (i.e. a CI/CD or cloud workload identity JWT) for a Plural Console access token. Requires a federated credential configured in Plural Console for the token's issuer. (see [below for nested schema](#nestedatt--oidc))
 - `use_cli` (Boolean) Use Plural CLI `plural cd login` command for authentication. Can be sourced from `PLURAL_USE_CLI`.
 
 <a id="nestedatt--kubeconfig"></a>
@@ -54,3 +55,13 @@ Optional:
 
 - `args` (List of String) Arguments to pass to the command when executing it.
 - `env` (Map of String) Defines environment variables to expose to the process.
+
+
+
+<a id="nestedatt--oidc"></a>
+### Nested Schema for `oidc`
+
+Optional:
+
+- `actor_email` (String) Email of the Plural user to exchange the token for. Can be sourced from `PLURAL_OIDC_ACTOR_EMAIL`.
+- `token_file` (String) Path to a file containing the OIDC token to exchange. Can be sourced from `PLURAL_OIDC_TOKEN_FILE`.
