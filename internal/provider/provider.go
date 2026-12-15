@@ -10,6 +10,7 @@ import (
 	"os"
 	"strconv"
 	"strings"
+	"time"
 
 	internalclient "terraform-provider-plural/internal/client"
 	"terraform-provider-plural/internal/common"
@@ -59,6 +60,8 @@ type authedTransport struct {
 	wrapped http.RoundTripper
 }
 
+const oidcExchangeTimeout = 30 * time.Second
+
 // exchangeOIDCToken trades an OIDC JWT for a Plural Console access token via the console's /v1/token/exchange endpoint.
 func exchangeOIDCToken(ctx context.Context, consoleUrl, jwt, email string) (string, error) {
 	body, err := json.Marshal(map[string]string{"jwt": jwt, "email": email})
@@ -73,7 +76,7 @@ func exchangeOIDCToken(ctx context.Context, consoleUrl, jwt, email string) (stri
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("Accept", "application/json")
 
-	res, err := http.DefaultClient.Do(req)
+	res, err := (&http.Client{Timeout: oidcExchangeTimeout}).Do(req)
 	if err != nil {
 		return "", err
 	}
@@ -186,7 +189,6 @@ func (p *PluralProvider) Configure(ctx context.Context, req provider.ConfigureRe
 		}
 	}
 	// the oidc block (or its env vars) is only used when no other credentials were explicitly provided
-	useOIDC := data.OIDC != nil || (data.AccessToken.IsNull() && data.UseCli.IsNull() && accessToken == "" && oidcTokenFile != "")
 	authScheme := "Token"
 
 	if !data.ConsoleUrl.IsNull() {
@@ -200,6 +202,10 @@ func (p *PluralProvider) Configure(ctx context.Context, req provider.ConfigureRe
 	if !data.UseCli.IsNull() {
 		useCli = data.UseCli.ValueBool()
 	}
+
+	// An explicit oidc block always selects OIDC. Env-sourced OIDC settings are only used as a fallback
+	// when neither the CLI nor an access token has been selected.
+	useOIDC := data.OIDC != nil || (!useCli && accessToken == "" && oidcTokenFile != "")
 
 	if useOIDC {
 		if consoleUrl == "" {
