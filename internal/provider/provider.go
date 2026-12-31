@@ -26,8 +26,8 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
-	"github.com/pluralsh/console/go/client"
 	"github.com/pluralsh/plural-cli/pkg/console"
+	"github.com/pluralsh/plural/go/client"
 	"github.com/samber/lo"
 )
 
