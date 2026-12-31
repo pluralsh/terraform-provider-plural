@@ -2,7 +2,7 @@ package model
 
 import (
 	"github.com/hashicorp/terraform-plugin-framework/types"
-	gqlclient "github.com/pluralsh/console/go/client"
+	gqlclient "github.com/pluralsh/plural/go/client"
 )
 
 type WorkbenchCron struct {

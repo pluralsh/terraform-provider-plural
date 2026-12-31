@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	gqlclient "github.com/pluralsh/console/go/client"
+	gqlclient "github.com/pluralsh/plural/go/client"
 	"github.com/pluralsh/polly/template"
 	"github.com/samber/lo"
 	"sigs.k8s.io/yaml"

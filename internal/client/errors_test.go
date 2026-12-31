@@ -9,7 +9,7 @@ import (
 	"testing"
 
 	"github.com/gqlgo/gqlgenc/clientv2"
-	gqlclient "github.com/pluralsh/console/go/client"
+	gqlclient "github.com/pluralsh/plural/go/client"
 	"github.com/vektah/gqlparser/v2/gqlerror"
 )
 

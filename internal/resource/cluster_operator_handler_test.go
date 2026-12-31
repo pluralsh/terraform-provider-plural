@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	gqlclient "github.com/pluralsh/console/go/client"
+	gqlclient "github.com/pluralsh/plural/go/client"
 	"github.com/samber/lo"
 	"sigs.k8s.io/yaml"
 )
